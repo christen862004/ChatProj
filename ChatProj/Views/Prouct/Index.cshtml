@@ -1,0 +1,28 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+@Model[0]
+@Model[1]
+<hr />
+
+<ul id="products">
+
+</ul>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.17/signalr.min.js" integrity="sha512-85w7H/gNoFZdG67JR2Ab1lvcG2gRNQGVJzKixMX5ii0/4TWVbmraeXorpdBlk+/Zhuc4BqkFcbTw5IB7HU4FRA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+    //1) Declare Hub
+    var hub = new signalR.HubConnectionBuilder().withUrl("/ProuctHub").build();
+    // var hub = new signalR.HubConnectionBuilder().withUrl("http://localhost:13440/ChatBot")
+    //2) Start Connection
+    hub.start().then(function () { console.log("Hub Connection Success") });
+    //3) Senddd from CLient to server
+    //4) Cleint REcive From Server
+    hub.on("NewProductAdded", function (name) { 
+        $("#products").append(`<li>${name}<li>`);
+    })
+</script>

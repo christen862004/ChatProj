@@ -1,0 +1,63 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+<label>UserName</label>
+<input id="UserName" class="form form-control"/><br />
+<input id="Age" class="form form-control" />
+<br />
+
+<label>Message</label>
+<textarea id="Msg" class="form form-control"></textarea>
+<input type="button" class="btn btn-success" value="Send" onclick="SendMessage()"/>
+
+<ul id="ChatMessages">
+
+</ul>
+
+<!--HTML JS (SignlR Consumer using JS)
+    1) install
+    2) CDN
+
+-->
+@* <script src="~/lib/microsoft-signalr/signalr.min.js"></script> *@
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.17/signalr.min.js" integrity="sha512-85w7H/gNoFZdG67JR2Ab1lvcG2gRNQGVJzKixMX5ii0/4TWVbmraeXorpdBlk+/Zhuc4BqkFcbTw5IB7HU4FRA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+    //1) Declare Hub
+    var hub = new signalR.HubConnectionBuilder().withUrl("/ChatBot").build();
+    // var hub = new signalR.HubConnectionBuilder().withUrl("http://localhost:13440/ChatBot")
+    //2) Start Connection
+    hub.start().then(function () { console.log("Hub Connection Success")});
+    //3) Client Send to Server
+    function SendMessage() {
+        var name = $("#UserName").val(); //document.getElementById("UserName").value;
+        var msg = $("#Msg").val();
+        var Age =parseInt($("#Age").val());
+        hub.invoke("SendNewMessageFromClient", name, msg,Age);
+    }
+    //4) Client REcive info From Server
+    hub.on("NewMessageRecive", function (n,m) {
+        var list = $("#ChatMessages");//write on it
+        list.append(`<li>${n} : ${m}</li>`)
+    
+    })
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
